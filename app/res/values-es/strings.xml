@@ -34,7 +34,7 @@
     <string name="device_memory">Memoria</string>
     <string name="device_memory_supported">%1$s es compatible. Recomendamos 8 GB.</string>
     <string name="device_memory_experimental">La compatibilidad con %1$s es experimental. Activa la expansión de memoria si está disponible. Android puede detener iOS cuando queda poca memoria.</string>
-    <string name="device_memory_low">%1$s: se recomiendan 8 GB. Es posible que iOS vaya lento o que Android lo detenga.</string>
+    <string name="device_memory_low">%1$s: se recomiendan 8 GB. Es posible que iOS funcione con lentitud o que Android lo detenga.</string>
     <string name="device_storage">Almacenamiento libre</string>
     <string name="device_storage_ok">%1$s libres</string>
     <string name="device_storage_low">%1$s libres: se necesitan %2$s. Libera espacio y comprueba de nuevo.</string>
@@ -92,7 +92,7 @@
     <string name="firmware_pause">Pausar</string>
     <string name="firmware_resume">Continuar</string>
     <string name="firmware_progress">%1$s de %2$s</string>
-    <string name="firmware_speed">%1$s/s · tiempo restante: %2$s aprox.</string>
+    <string name="firmware_speed">%1$s/s · tiempo restante estimado: %2$s</string>
     <string name="firmware_connecting">Conectando con Apple…</string>
     <string name="firmware_waiting">Se perdió la conexión. Nuevo intento en %1$d s…</string>
     <string name="firmware_verifying">Comprobando la descarga…</string>
@@ -115,7 +115,7 @@
     <string name="install_corrupt_download">Un archivo de firmware descargado no pasó la comprobación de integridad y se eliminó. Continúa la descarga para reemplazarlo.</string>
     <string name="install_corrupt_local">El IPSW local no pasó la comprobación de integridad. Selecciona otra copia del IPSW o descarga el firmware.</string>
     <string name="install_keep_open">Calculando el tiempo restante…</string>
-    <string name="time_left">tiempo restante: %1$s aprox.</string>
+    <string name="time_left">tiempo restante estimado: %1$s</string>
     <string name="notification_title_install">Preparando el firmware de iOS</string>
     <string name="firmware_delete">Eliminar la descarga</string>
     <string name="staging_clean">Borrar la instalación sin terminar</string>
@@ -231,7 +231,7 @@
     <string name="location_allowed">Permitido. Cada app también necesita permiso en el sistema invitado.</string>
     <string name="location_denied">Desactivado. Para usar tu ubicación en Mapas, abre Permisos → Ubicación y permite el acceso mientras usas iDroid.</string>
     <string name="settings_audio_effects">Efectos de audio del sistema</string>
-    <string name="settings_audio_effects_on">Envía el audio del sistema invitado por el mezclador normal para que el dispositivo pueda aplicar efectos del sistema (p. ej., Dolby Atmos o audio espacial, si tu dispositivo y tus auriculares lo admiten), lo que puede mejorar el sonido. Desactívalo si notas que la vibración no va sincronizada.</string>
+    <string name="settings_audio_effects_on">Envía el audio del sistema invitado por el mezclador normal para que el dispositivo pueda aplicar efectos del sistema (p. ej., Dolby Atmos o audio espacial, si tu dispositivo y tus auriculares lo admiten), lo que puede mejorar el sonido. Desactívalo si notas que la vibración no está sincronizada.</string>
     <string name="settings_audio_effects_off">Ruta de baja latencia (predeterminada); mantiene sincronizados el tono de llamada y la vibración</string>
     <string name="settings_camera">Cámara del iPhone</string>
     <string name="settings_camera_detail">Desactívala para reducir el uso de memoria y GPU cuando no necesites la cámara. Se aplica la próxima vez que se inicie iOS.</string>
@@ -240,7 +240,7 @@
     <string name="camera_wide_detail">Usa el ángulo más amplio la próxima vez que se abra la cámara trasera del iPhone. Las etiquetas de zoom de iOS no cambian.</string>
     <string name="settings_pip">Imagen en imagen</string>
     <string name="settings_pip_on">Muestra el %1$s en una ventana pequeña cuando vas a la pantalla de inicio de Android</string>
-    <string name="stop_on_remove">Apagar iOS al deslizar</string>
+    <string name="stop_on_remove">Apagar iOS al quitarlo de recientes</string>
     <string name="stop_on_remove_detail">Al quitar el iPhone de las apps recientes de Android, se termina esta sesión. Podrías perder el trabajo sin guardar. Si vas a la pantalla de inicio, sigue en ejecución.</string>
     <string name="settings_pip_off">Pasa el %1$s a segundo plano cuando vas a la pantalla de inicio de Android</string>
     <string name="settings_island">Recorte superior</string>
@@ -265,7 +265,7 @@
     <string name="settings_delete_system">Eliminar un sistema</string>
     <string name="settings_delete_system_detail">Libera el almacenamiento que ocupa un sistema instalado</string>
     <string name="settings_delete_system_choose">¿Qué sistema quieres eliminar?</string>
-    <string name="settings_delete_system_confirm">¿Eliminar %1$s de %2$s?</string>
+    <string name="settings_delete_system_confirm">¿Eliminar %1$s del %2$s?</string>
     <string name="settings_delete_system_confirm_detail">También se eliminarán sus apps y datos. Para volver a usar %1$s, habrá que descargar y preparar de nuevo su firmware.</string>
     <string name="settings_delete_system_running">%1$s se apagará primero.</string>
     <string name="settings_delete_system_delete">Eliminar</string>

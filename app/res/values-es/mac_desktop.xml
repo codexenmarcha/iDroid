@@ -62,7 +62,7 @@
     <string name="mac_desktop_mode_virtual_sdk">Pantalla virtual (SDK)</string>
     <string name="mac_desktop_mode_virtual_sdk_desc">Ventana virtual en la computadora con ratón y teclado del SDK (Android 10–14)</string>
     <string name="mac_desktop_mode_mirror_sdk">Duplicar (SDK)</string>
-    <string name="mac_desktop_mode_mirror_sdk_desc">Duplicación de pantalla compatible con entrada del SDK para Android 8.0–9</string>
+    <string name="mac_desktop_mode_mirror_sdk_desc">Modo compatible: duplica la pantalla con entrada del SDK (Android 8.0–9)</string>
     <string name="mac_desktop_mode_external">Pantalla externa / DeX</string>
     <string name="mac_desktop_mode_external_desc">USB-C HDMI/DP directo, DeX o pantalla de escritorio para desarrolladores, sin scrcpy</string>
 
