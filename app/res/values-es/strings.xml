@@ -356,7 +356,7 @@
     <string name="diag_none">No hay ningún arranque local registrado en esta sesión de la app.</string>
     <string name="diag_ended">Finalizado</string>
     <string name="diag_host">RAM disponible  %1$d / %2$d MiB\nEstado térmico de Android  %3$s</string>
-    <string name="diag_boot">Tiempo de arranque  %1$s\nProceso iniciado  %2$s\nPanel conectado  %3$s\nPrimer fotograma detectado  %4$s\nSeñal de pantalla de inicio lista  %5$s\nRenderizado solicitado  %9$s\n\nTiempo desde el último fotograma  %6$s\nÚltima muestra  %7$s fps (hace %8$s)\nPantalla de Android  %10$s Hz\n\nSe mide mientras el panel está visible. El contenido estático puede no tener actualizaciones.</string>
+    <string name="diag_boot">Tiempo desde el arranque  %1$s\nProceso iniciado  %2$s\nPanel conectado  %3$s\nPrimer fotograma detectado  %4$s\nSeñal de pantalla de inicio lista  %5$s\nRenderizado solicitado  %9$s\n\nTiempo desde el último fotograma  %6$s\nÚltima muestra  %7$s fps (hace %8$s)\nPantalla de Android  %10$s Hz\n\nSe mide mientras el panel está visible. El contenido estático puede no tener actualizaciones.</string>
     <string-array name="diag_heat"><item>Ninguno</item><item>Leve</item><item>Moderado</item><item>Grave</item><item>Crítico</item><item>Emergencia</item><item>Apagado</item></string-array>
 
     <string name="exit_title">Último fallo del sistema invitado</string>
