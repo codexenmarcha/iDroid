@@ -40,6 +40,8 @@ public final class TorchLinkTest {
         s.setCamera(true);
         check((statusFlags(s) & TorchLinkState.FLAG_AVAILABLE) != 0, "a camera session offers the torch");
         check((statusFlags(s) & TorchLinkState.FLAG_ON) == 0, "and starts dark");
+        s.setCameraOn(false);
+        check((statusFlags(s) & TorchLinkState.FLAG_ON) == 0, "a refused request leaves it dark");
         s.setCameraOn(true);
         s.onTorchModeUnavailable();
         check((statusFlags(s) & TorchLinkState.FLAG_ON) != 0 && statusLevel(s) == 1.0f,
@@ -48,7 +50,7 @@ public final class TorchLinkTest {
         check((statusFlags(s) & (TorchLinkState.FLAG_AVAILABLE | TorchLinkState.FLAG_ON)) == 0,
                 "closing the camera ends it");
         s.setCameraOn(true);
-        check(!s.isCameraOn(), "no camera, nothing to light");
+        check((statusFlags(s) & TorchLinkState.FLAG_ON) == 0, "no camera, nothing to light");
         s.onTorchModeChanged(false, 0);
         check((statusFlags(s) & TorchLinkState.FLAG_AVAILABLE) != 0, "Android's torch is back");
     }

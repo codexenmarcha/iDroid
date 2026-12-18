@@ -42,7 +42,7 @@ final class TorchLink {
 
     private static TorchLink instance;
 
-    /** The LED of an open camera, lit by its capture requests. */
+    /** The LED of an open camera, lit by its capture requests. Answers with cameraTorchSet. */
     interface CameraTorch {
         void set(boolean on);
     }
@@ -109,6 +109,20 @@ final class TorchLink {
         synchronized (t.lock) {
             t.cameraTorch = torch;
             t.state.setCamera(true);
+        }
+        t.publishStatus();
+    }
+
+    /** What the camera's repeating request does with the LED, once Android took or refused a change. */
+    static void cameraTorchSet(CameraTorch torch, boolean on) {
+        TorchLink t;
+        synchronized (TorchLink.class) {
+            t = instance;
+        }
+        if (t == null) return;
+        synchronized (t.lock) {
+            if (t.cameraTorch != torch) return;
+            t.state.setCameraOn(on);
         }
         t.publishStatus();
     }
@@ -287,11 +301,9 @@ final class TorchLink {
             synchronized (lock) {
                 if (socket != s) return;
                 torch = cameraTorch;
-                if (torch != null) state.setCameraOn(op == REQUEST_ON);
             }
             if (torch != null) {
                 torch.set(op == REQUEST_ON);
-                publishStatus();
                 return;
             }
             if (op == REQUEST_RELEASE) {
@@ -347,15 +359,11 @@ final class TorchLink {
         final int releaseAction;
         final CameraTorch torch;
         synchronized (lock) {
-            torch = state.isCameraOn() ? cameraTorch : null;
-            state.setCameraOn(false);
+            torch = cameraTorch;
             releaseAction = state.beginReleaseIfOwned(callbackHandler != null,
                     cm != null && cameraId != null);
         }
-        if (torch != null) {
-            torch.set(false);
-            publishStatus();
-        }
+        if (torch != null) torch.set(false);  // an ON may still be on its way to the camera
         if (releaseAction == TorchLinkState.RELEASE_NOOP) return;
         try {
             cm.setTorchMode(cameraId, false);

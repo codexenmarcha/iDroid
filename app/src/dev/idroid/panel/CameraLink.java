@@ -646,11 +646,17 @@ final class CameraLink implements Closeable {
 
     private void setTorch(boolean on) {
         handler.post(() -> {
-            if (session == null || torchOn == on) return;
-            torchOn = on;
-            try {
-                session.setRepeatingRequest(request(CameraDevice.TEMPLATE_PREVIEW, reader.getSurface()), null, handler);
-            } catch (CameraAccessException | IllegalStateException e) { lose(); }
+            if (session == null) return;
+            if (torchOn != on) {
+                torchOn = on;
+                try {
+                    session.setRepeatingRequest(request(CameraDevice.TEMPLATE_PREVIEW, reader.getSurface()), null, handler);
+                } catch (CameraAccessException | IllegalStateException e) {
+                    torchOn = !on;  // the previous request still repeats
+                    lose();
+                }
+            }
+            TorchLink.cameraTorchSet(torch, torchOn);
         });
     }
 

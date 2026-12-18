@@ -75,10 +75,6 @@ final class TorchLinkState {
         cameraOn = cameraReady && on;
     }
 
-    boolean isCameraOn() {
-        return cameraOn;
-    }
-
     boolean isAvailable() {
         return available;
     }
@@ -241,7 +237,7 @@ final class TorchLinkState {
         boolean lit = cameraReady ? cameraOn : on;
         if (hasFlash && (cameraReady || available)) flags |= FLAG_AVAILABLE;
         if (hasFlash && lit) flags |= FLAG_ON;
-        // A capture request has no strength: the LED is at its torch default.
+        // The camera's requests leave the LED at its default strength (API 35 could set one).
         float level = cameraReady ? (hasFlash && lit ? 1.0f : 0.0f)
                 : strengthToLevel(hasFlash && lit, strength, maxStrength);
         b.putInt(STATUS_MAGIC);
