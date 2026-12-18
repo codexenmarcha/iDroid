@@ -113,7 +113,7 @@ final class TorchLink {
         t.publishStatus();
     }
 
-    /** What the camera's repeating request does with the LED, once Android took or refused a change. */
+    /** What the camera's repeating request does with the LED, once Android took a change. */
     static void cameraTorchSet(CameraTorch torch, boolean on) {
         TorchLink t;
         synchronized (TorchLink.class) {
